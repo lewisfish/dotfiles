@@ -1,0 +1,48 @@
+# .clangd
+# clangd configuration for CUDA + OptiX projects (Code-OSS)
+
+# # Use compile_commands.json if present
+# CompileFlags:
+#   # Fallback flags if a file is not in the compile database
+#   Add:
+#     - -std=c++17
+
+# Treat CUDA files correctly
+If:                               # Apply this config conditionally
+  PathMatch: [.*\.cu, .*\.cuh]       # to all headers OR c files
+CompileFlags:
+  Add:
+    # Tell clang this is CUDA
+    - -x
+    - cuda
+
+    # Path to your CUDA toolkit
+    - --cuda-path=/usr/local/cuda
+
+    # Enable CUDA builtins/macros
+    - -D__CUDACC__
+    - -D__CUDA_ARCH__=750
+
+    # CUDA headers
+    - -I/usr/local/cuda/include
+
+    # OptiX headers (adjust if needed)
+    - -I/home/lewis/optix/optix-9.0/include
+
+    # Common CUDA compilation relaxations
+    - -Wno-unknown-cuda-version
+    - -Wno-unused-command-line-argument
+
+    # Needed for OptiX device programs
+    - -fno-exceptions
+    - -fno-rtti
+  Remove:
+    # nvcc-only flags that clangd does NOT understand
+    - -forward-unknown-to-host-compiler
+    - --options-file
+    - -ptx
+    - -lineinfo
+    - -use_fast_math
+    - -rdc=true
+    - -G
+    - -gencode*

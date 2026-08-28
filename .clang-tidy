@@ -1,0 +1,77 @@
+---
+# .clang-tidy — C++/CUDA project, Core Guidelines focused.
+# Place at the repo root; clangd picks up the nearest one walking up from each file.
+
+Checks: >
+  -*,
+  cppcoreguidelines-*,
+  bugprone-*,
+  performance-*,
+  modernize-*,
+  clang-analyzer-*,
+  misc-*,
+  readability-*,
+
+  -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-avoid-c-arrays,
+  -cppcoreguidelines-macro-to-enum,
+  -cppcoreguidelines-non-private-member-variables-in-classes,
+  -cppcoreguidelines-noexcept-move-operations,
+  -cppcoreguidelines-use-default-member-init,
+
+  -cppcoreguidelines-pro-bounds-pointer-arithmetic,
+  -cppcoreguidelines-pro-bounds-array-to-pointer-decay,
+  -cppcoreguidelines-pro-bounds-constant-array-index,
+  -cppcoreguidelines-pro-type-vararg,
+  -cppcoreguidelines-pro-type-reinterpret-cast,
+  -cppcoreguidelines-avoid-non-const-global-variables,
+  -cppcoreguidelines-owning-memory,
+  -cppcoreguidelines-pro-type-union-access,
+  -cppcoreguidelines-prefer-member-initializer
+  -cppcoreguidelines-pro-type-const-cast
+
+  -modernize-use-trailing-return-type,
+  -misc-non-private-member-variables-in-classes,
+  -readability-identifier-length,
+  -readability-magic-numbers,
+  -readability-else-after-return,
+  -readability-braces-around-statements,
+  -readability-uppercase-literal-suffix,
+  -readability-implicit-bool-conversion,
+  -bugprone-easily-swappable-parameters
+
+# Only lint headers you own. NOTE: llvm::Regex has no negative lookahead —
+# match your own paths positively instead of trying to exclude CUDA/Thrust headers.
+HeaderFilterRegex: '.*/(src|include)/.*\.(h|hh|hpp|hxx|cuh)$'
+
+SystemHeaders: false
+FormatStyle: file
+WarningsAsErrors: ''
+
+CheckOptions:
+  # threadIdx/blockDim are unsigned; mixing with int is constant in kernel code.
+  - key: cppcoreguidelines-narrowing-conversions.WarnOnIntegerNarrowingConversion
+    value: 'false'
+  - key: cppcoreguidelines-narrowing-conversions.PedanticMode
+    value: 'false'
+
+  - key: cppcoreguidelines-special-member-functions.AllowSoleDefaultDtor
+    value: 'true'
+  - key: cppcoreguidelines-special-member-functions.AllowMissingMoveFunctions
+    value: 'true'
+  - key: cppcoreguidelines-special-member-functions.AllowImplicitlyDeletedCopyOrMove
+    value: 'true'
+
+  - key: cppcoreguidelines-init-variables.IncludeStyle
+    value: google
+  - key: cppcoreguidelines-rvalue-reference-param-not-moved.AllowPartialMove
+    value: 'true'
+  - key: cppcoreguidelines-avoid-do-while.IgnoreMacros
+    value: 'true'
+
+  - key: modernize-use-override.IgnoreDestructors
+    value: 'true'
+  - key: performance-unnecessary-value-param.AllowedTypes
+    value: 'dim3;cudaStream_t'
+  - key: readability-function-cognitive-complexity.IgnoreMacros
+    value: 'true'
