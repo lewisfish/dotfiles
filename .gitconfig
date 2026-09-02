@@ -1,0 +1,21 @@
+# This is Git's per-user configuration file.
+[user]
+# Please adapt and uncomment the following lines:
+	name = Lewis McMillan
+	email = 
+[core]
+	editor = nano
+[diff]
+	tool = code
+[difftool "code"]
+	cmd = code --new-window --wait --diff \"$LOCAL\" \"$REMOTE\"
+
+[alias]
+  fixup = "!git log -n 50 --pretty=format:'%h %s' --no-merges | fzf | cut -c -7 | xargs -o git commit --fixup"
+  squash-fixup = "!f() { \
+    n=${1:-50}; \
+    subj=$(git log -n \"$n\" --pretty=%s | grep -E '^(fixup|squash)! ' | tail -1 | sed -E 's/^(fixup|squash)! //'); \
+    if [ -z \"$subj\" ]; then echo 'no fixup commits found'; return 1; fi; \
+    base=$(git log -n \"$n\" --pretty='%H %s' | grep -F \" $subj\" | tail -1 | cut -d' ' -f1); \
+    git rebase -i --autosquash --rebase-merges \"$base^\"; \
+}; f"
