@@ -27,8 +27,8 @@ Checks: >
   -cppcoreguidelines-avoid-non-const-global-variables,
   -cppcoreguidelines-owning-memory,
   -cppcoreguidelines-pro-type-union-access,
-  -cppcoreguidelines-prefer-member-initializer
-  -cppcoreguidelines-pro-type-const-cast
+  -cppcoreguidelines-prefer-member-initializer,
+  -cppcoreguidelines-pro-type-const-cast,
 
   -modernize-use-trailing-return-type,
   -misc-non-private-member-variables-in-classes,
